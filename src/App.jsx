@@ -7,6 +7,7 @@ import { ScrollProgress, ScrollToTop } from './components/ScrollProgress';
 import { SmoothScroll } from './components/SmoothScroll';
 import { ImageReveal } from './components/ImageReveal';
 import { LoadingCurtain } from './components/LoadingCurtain';
+import { CoffeeCursor } from './components/CoffeeCursor';
 import Home from './pages/Home';
 import Menu from './pages/Menu';
 import Story from './pages/Story';
@@ -36,6 +37,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <LoadingCurtain />
+        <CoffeeCursor />
         <SmoothScroll />
         <ImageReveal />
         <ScrollToTop />

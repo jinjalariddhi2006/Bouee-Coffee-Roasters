@@ -109,11 +109,11 @@ export function GalleryGrid({ items, initialGroup = 'All', showFilters = true })
             whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.06 }}
             transition={{
-              duration: 0.55,
-              delay: Math.min((idx % 6) * 0.045, 0.22),
+              duration: 0.6,
+              delay: Math.min((idx % 9) * 0.035, 0.28),
               ease: EDITORIAL_EASE,
             }}
-            className="group relative mb-5 break-inside-avoid overflow-hidden border border-[#38251E]/12 bg-[#FFFDF8] p-2 shadow-[0_18px_40px_-34px_rgba(36,25,20,0.55)] transition-shadow duration-500 hover:shadow-[0_26px_50px_-30px_rgba(36,25,20,0.45)] lg:mb-6"
+            className="group relative mb-5 break-inside-avoid overflow-hidden border border-[#38251E]/12 bg-[#FFFDF8] p-2 shadow-[0_18px_40px_-34px_rgba(36,25,20,0.55)] transition-[box-shadow,border-color] duration-500 hover:border-[#B66F51]/35 hover:shadow-[0_26px_50px_-30px_rgba(36,25,20,0.45)] lg:mb-6"
           >
             <button
               type="button"
@@ -129,7 +129,7 @@ export function GalleryGrid({ items, initialGroup = 'All', showFilters = true })
                 className="h-auto w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.045]"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#18100C]/80 via-[#18100C]/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3.5 text-[#FFFDF8] opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-1.5 items-end justify-between gap-3 p-3.5 text-[#FFFDF8] opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                 <div className="min-w-0">
                   <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-[#E9DDCC]/80">
                     {item.galleryGroup === 'Café Experience' ? 'Ambience' : item.galleryGroup}

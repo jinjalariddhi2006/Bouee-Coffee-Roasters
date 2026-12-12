@@ -17,6 +17,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import { ParallaxImage } from '../components/ParallaxImage';
 import { BadgeSeal } from '../components/BadgeSeal';
 import { Marquee } from '../components/Marquee';
+import { Magnetic } from '../components/Magnetic';
 import { brandInfo } from '../data/brandData';
 
 const beforeYouArrive = [
@@ -86,15 +87,17 @@ export default function Visit() {
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a
-                  href={brandInfo.googleMapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#38251E] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFFDF8] transition-colors hover:bg-[#9E5329]"
-                >
-                  <Navigation className="h-3.5 w-3.5" />
-                  Get directions
-                </a>
+                <Magnetic strength={0.16}>
+                  <a
+                    href={brandInfo.googleMapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 bg-[#38251E] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFFDF8] transition-colors hover:bg-[#9E5329]"
+                  >
+                    <Navigation className="h-3.5 w-3.5" />
+                    Get directions
+                  </a>
+                </Magnetic>
                 <Link
                   to="/menu"
                   className="group inline-flex items-center gap-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#38251E]"

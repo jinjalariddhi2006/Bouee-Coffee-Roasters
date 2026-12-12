@@ -13,6 +13,7 @@ import { LineSpiral } from '../components/LineSpiral';
 import { DriftWall } from '../components/DriftWall';
 import { Marquee } from '../components/Marquee';
 import { BadgeSeal } from '../components/BadgeSeal';
+import { Magnetic } from '../components/Magnetic';
 import { brandInfo, philosophyPillars, communityMoments } from '../data/brandData';
 import { menuItems } from '../data/menuData';
 
@@ -541,13 +542,15 @@ export default function Home() {
               </div>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  to="/menu?category=roastery-beans"
-                  className="inline-flex items-center gap-2 bg-[#F7F1E7] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#241914] transition-colors hover:bg-[#B66F51] hover:text-[#FFFDF8]"
-                >
-                  Browse roastery lots
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                <Magnetic strength={0.16}>
+                  <Link
+                    to="/menu?category=roastery-beans"
+                    className="inline-flex items-center gap-2 bg-[#F7F1E7] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#241914] transition-colors hover:bg-[#B66F51] hover:text-[#FFFDF8]"
+                  >
+                    Browse roastery lots
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </Magnetic>
                 <a
                   href={brandInfo.websiteUrl}
                   target="_blank"
@@ -670,13 +673,15 @@ export default function Home() {
                 <p className="max-w-sm font-serif text-xl italic leading-snug text-[#38251E]/80">
                   One hundred and one genuine frames — no stock, no festival posters, nothing borrowed.
                 </p>
-                <Link
-                  to="/gallery"
-                  className="group inline-flex w-fit items-center gap-2 border border-[#38251E] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#38251E] transition-colors hover:bg-[#38251E] hover:text-[#FFFDF8]"
-                >
-                  Open the full gallery
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
+                <Magnetic strength={0.16}>
+                  <Link
+                    to="/gallery"
+                    className="group inline-flex w-fit items-center gap-2 border border-[#38251E] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#38251E] transition-colors hover:bg-[#38251E] hover:text-[#FFFDF8]"
+                  >
+                    Open the full gallery
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                </Magnetic>
               </div>
             </ScrollReveal>
           </div>

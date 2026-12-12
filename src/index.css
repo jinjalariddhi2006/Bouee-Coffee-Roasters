@@ -16,6 +16,7 @@
   }
 
   html {
+    position: relative;
     background-color: #f7f1e7;
     color: #38251e;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -25,6 +26,7 @@
   }
 
   body {
+    position: relative;
     background-color: #f7f1e7;
     color: #38251e;
     min-height: 100vh;
@@ -435,6 +437,122 @@ html.lenis body {
   will-change: auto;
 }
 
+/* ---- Custom coffee cursor ---------------------------------------------- */
+.coffee-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.coffee-cursor[data-visible='true'] {
+  opacity: 1;
+}
+
+.coffee-cursor__ring,
+.coffee-cursor__dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.coffee-cursor__ring {
+  width: 0;
+  height: 0;
+}
+
+.coffee-cursor__halo {
+  display: block;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid rgba(56, 37, 30, 0.4);
+  border-radius: 46% 54% 48% 52% / 52% 46% 54% 48%;
+  animation: bouee-cursor-morph 7s ease-in-out infinite;
+  transition:
+    width 0.45s var(--ease-editorial),
+    height 0.45s var(--ease-editorial),
+    margin 0.45s var(--ease-editorial),
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.coffee-cursor[data-state='hover'] .coffee-cursor__halo {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-color: rgba(182, 111, 81, 0.72);
+  background-color: rgba(182, 111, 81, 0.07);
+}
+
+.coffee-cursor[data-state='press'] .coffee-cursor__halo {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-color: rgba(158, 83, 41, 0.85);
+}
+
+.coffee-cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #9e5329;
+  box-shadow: 0 0 0 1.5px rgba(247, 241, 231, 0.35);
+  transition: opacity 0.25s ease;
+}
+
+.coffee-cursor[data-state='hover'] .coffee-cursor__dot {
+  opacity: 0.65;
+}
+
+@keyframes bouee-cursor-morph {
+  0%,
+  100% {
+    border-radius: 46% 54% 48% 52% / 52% 46% 54% 48%;
+  }
+  50% {
+    border-radius: 54% 46% 52% 48% / 46% 54% 46% 54%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-coffee-cursor,
+  html.has-coffee-cursor body,
+  html.has-coffee-cursor * {
+    cursor: none;
+  }
+
+  html.has-coffee-cursor input,
+  html.has-coffee-cursor textarea,
+  html.has-coffee-cursor select {
+    cursor: text;
+  }
+}
+
+/* ---- Draggable editorial rails ----------------------------------------- */
+.drag-rail {
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+
+.drag-rail:active {
+  cursor: grabbing;
+}
+
+.drag-rail > * {
+  scroll-snap-align: start;
+}
+
+.drag-rail img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 /* ---- Respect reduced motion globally ---------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -455,5 +573,13 @@ html.lenis body {
   .marquee-track,
   .seal-spin {
     animation: none !important;
+  }
+
+  .coffee-cursor {
+    display: none;
+  }
+
+  .coffee-cursor__halo {
+    animation: none;
   }
 }

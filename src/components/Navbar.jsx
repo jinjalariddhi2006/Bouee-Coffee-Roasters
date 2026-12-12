@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MapPin, ArrowUpRight, Instagram, Clock } from 'lucide-react';
 import { BoueeLogo } from './BoueeLogo';
+import { Magnetic } from './Magnetic';
 import { brandInfo } from '../data/brandData';
 import { EDITORIAL_EASE } from './ScrollReveal';
 
@@ -108,12 +109,14 @@ export function Navbar() {
               <span className="link-line">Find Us</span>
               <ArrowUpRight className="h-3.5 w-3.5 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
             </Link>
-            <Link
-              to="/menu"
-              className="inline-flex items-center gap-2 border border-[#38251E] bg-[#38251E] px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFFDF8] transition-colors duration-300 hover:border-[#9E5329] hover:bg-[#9E5329]"
-            >
-              Explore the Menu
-            </Link>
+            <Magnetic strength={0.2}>
+              <Link
+                to="/menu"
+                className="inline-flex items-center gap-2 border border-[#38251E] bg-[#38251E] px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFFDF8] transition-colors duration-300 hover:border-[#9E5329] hover:bg-[#9E5329]"
+              >
+                Explore the Menu
+              </Link>
+            </Magnetic>
           </div>
 
           {/* Mobile trigger */}

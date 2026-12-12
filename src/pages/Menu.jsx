@@ -7,6 +7,7 @@ import { MenuCategory } from '../components/MenuCategory';
 import { ScrollReveal, EDITORIAL_EASE } from '../components/ScrollReveal';
 import { BadgeSeal } from '../components/BadgeSeal';
 import { Marquee } from '../components/Marquee';
+import { SignatureCarousel } from '../components/SignatureCarousel';
 import { menuCategories, menuItems } from '../data/menuData';
 
 const quickSpotlights = [
@@ -51,6 +52,10 @@ const quickSpotlights = [
     aspect: 'aspect-square',
   },
 ];
+
+const signatureCarouselItems = menuItems
+  .filter((item) => item.isSignature && item.image)
+  .slice(0, 10);
 
 export default function Menu() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -244,6 +249,11 @@ export default function Menu() {
           </div>
         )}
       </section>
+
+      <SignatureCarousel
+        items={signatureCarouselItems}
+        onSelectCategory={handleSelectCategory}
+      />
 
       {/* Sticky filter rail */}
       <div className="sticky top-[60px] z-20 border-y border-[#38251E]/12 bg-[#FFFDF8]/95 backdrop-blur-md">

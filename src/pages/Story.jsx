@@ -9,6 +9,7 @@ import { ParallaxImage } from '../components/ParallaxImage';
 import { LineSpiral } from '../components/LineSpiral';
 import { BadgeSeal } from '../components/BadgeSeal';
 import { Marquee } from '../components/Marquee';
+import { Magnetic } from '../components/Magnetic';
 import { storyChapters, originPartners, brandInfo } from '../data/brandData';
 
 const roasteryStages = [
@@ -281,13 +282,15 @@ export default function Story() {
               </h2>
             </ScrollReveal>
             <ScrollReveal delay={0.08} className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-              <Link
-                to="/menu"
-                className="group inline-flex items-center gap-2 bg-[#38251E] px-5 py-3.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFFDF8] transition-colors hover:bg-[#9E5329]"
-              >
-                Explore the menu
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              <Magnetic strength={0.16}>
+                <Link
+                  to="/menu"
+                  className="group inline-flex items-center gap-2 bg-[#38251E] px-5 py-3.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFFDF8] transition-colors hover:bg-[#9E5329]"
+                >
+                  Explore the menu
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </Magnetic>
               <Link
                 to="/visit"
                 className="inline-flex items-center gap-2 border border-[#38251E]/30 px-5 py-3.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#38251E] transition-colors hover:border-[#38251E]"

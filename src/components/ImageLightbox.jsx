@@ -64,11 +64,18 @@ export function ImageLightbox({ items, activeIndex, onClose, onNavigate }) {
 
             {/* Left / Top Photograph */}
             <div className="relative flex max-h-[60vh] items-center justify-center bg-[#18100C] lg:col-span-8 lg:max-h-[84vh]">
-              <img
-                src={item.localPath}
-                alt={item.title}
-                className="max-h-[58vh] w-auto max-w-full object-contain lg:max-h-[82vh]"
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={item.localPath}
+                  src={item.localPath}
+                  alt={item.title}
+                  initial={prefersReduced ? false : { opacity: 0, x: 14, scale: 0.985 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={prefersReduced ? undefined : { opacity: 0, x: -10, scale: 1.01 }}
+                  transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+                  className="max-h-[58vh] w-auto max-w-full object-contain lg:max-h-[82vh]"
+                />
+              </AnimatePresence>
 
               {/* Prev / Next Controls */}
               {items.length > 1 && (
