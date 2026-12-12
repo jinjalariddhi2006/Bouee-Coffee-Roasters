@@ -1,0 +1,180 @@
+.driftwall {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 52vw, 620px);
+  overflow: hidden;
+  isolation: isolate;
+  perspective-origin: 50% 45%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.driftwall__plane-wrap {
+  position: absolute;
+  inset: -8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.driftwall__stage {
+  display: flex;
+  gap: var(--dw-gap);
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.driftwall__column {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: var(--dw-gap);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.driftwall__tile {
+  position: relative;
+  width: var(--dw-tile-w);
+  height: var(--dw-tile-h);
+  margin: 0;
+  overflow: hidden;
+  background: #e9ddcc;
+  border: 1px solid rgba(56, 37, 30, 0.18);
+  box-shadow: 0 22px 46px -34px rgba(36, 25, 20, 0.65);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.7s ease,
+    border-color 0.7s ease;
+}
+
+.driftwall__tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--dw-overlay);
+  opacity: calc(var(--dw-dim) * 0.1);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.driftwall__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition:
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s ease;
+}
+
+.driftwall__tile:hover {
+  border-color: rgba(182, 111, 81, 0.55);
+  box-shadow: 0 34px 60px -30px rgba(36, 25, 20, 0.7);
+  transform: translateZ(var(--dw-lift)) scale(1.03);
+  z-index: 3;
+}
+
+.driftwall__tile:hover img {
+  transform: scale(1.07);
+}
+
+.driftwall__tile:hover::after {
+  opacity: 0;
+}
+
+.driftwall__tile.is-missing img {
+  display: none;
+}
+
+.driftwall__tile.is-missing::before {
+  content: 'Bouée';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: rgba(56, 37, 30, 0.45);
+}
+
+.driftwall__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.driftwall__fade--top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--dw-fade-color) 0%, transparent 100%);
+}
+
+.driftwall__fade--bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--dw-fade-color) 0%, transparent 100%);
+}
+
+.driftwall__control {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(56, 37, 30, 0.28);
+  background: rgba(247, 241, 231, 0.82);
+  color: #38251e;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.driftwall__control:hover {
+  border-color: #38251e;
+  background: #38251e;
+  color: #fffdf8;
+}
+
+.driftwall__control:focus-visible {
+  outline: 2px solid #9e5329;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .driftwall__control {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.45rem 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .driftwall__tile,
+  .driftwall__tile img {
+    transition: none;
+  }
+
+  .driftwall__tile:hover {
+    transform: none;
+  }
+
+  .driftwall__tile:hover img {
+    transform: scale(1.01);
+  }
+}

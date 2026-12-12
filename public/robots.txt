@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Bouée Coffee Roasters & Café — Piplod, Surat
