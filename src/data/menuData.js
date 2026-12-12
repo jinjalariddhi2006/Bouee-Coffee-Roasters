@@ -49,7 +49,7 @@ export const menuCategories = [
     label: 'Refreshing Beverages',
     shortLabel: 'Beverages',
     subtitle: 'House botanical coolers & Rise & Tide fresh morning pressed juices',
-    layoutStyle: 'compact-list',
+    layoutStyle: 'editorial-pair',
   },
   {
     id: 'breakfast',
@@ -105,7 +105,7 @@ export const menuCategories = [
     label: 'Desserts',
     shortLabel: 'Desserts',
     subtitle: 'House mascarpone tiramisu & winter strawberry brioche toast',
-    layoutStyle: 'compact-list',
+    layoutStyle: 'editorial-pair',
   },
   {
     id: 'roastery-beans',
@@ -318,7 +318,7 @@ export const menuItems = [
     dietary: 'Chilled',
     priceINR: null,
     priceStatus: 'pending_confirmation',
-    image: null,
+    image: '/assets/coffee/pista-blanc.jpg',
     sourceUrl: 'https://www.instagram.com/p/DfZWtFUAnos/',
   },
   {
@@ -428,7 +428,7 @@ export const menuItems = [
     dietary: 'Vegan · Non-Coffee',
     priceINR: null,
     priceStatus: 'pending_confirmation',
-    image: null,
+    image: '/assets/beverages/cocomary-cooler.jpg',
     sourceUrl: 'https://www.instagram.com/p/DY6xGfWsLx3/',
   },
   {
@@ -665,7 +665,7 @@ export const menuItems = [
     dietary: 'Vegan-Friendly · Salad Bowl',
     priceINR: null,
     priceStatus: 'pending_confirmation',
-    image: null,
+    image: '/assets/food/cilantro-hummus-bowl.jpg',
     sourceUrl: 'https://www.instagram.com/p/DfZWtFUAnos/',
   },
 
@@ -777,7 +777,7 @@ export const menuItems = [
     dietary: 'Vegetarian',
     priceINR: null,
     priceStatus: 'pending_confirmation',
-    image: null,
+    image: '/assets/food/papi-chulo-pizza.jpg',
     sourceUrl: 'https://www.instagram.com/p/DfHV3BCgk0V/',
   },
 
@@ -841,7 +841,7 @@ export const menuItems = [
     dietary: 'Seasonal · Sweet',
     priceINR: null,
     priceStatus: 'pending_confirmation',
-    image: null,
+    image: '/assets/food/strawberry-french-toast.jpg',
     sourceUrl: 'https://www.instagram.com/p/DSHvqUODBUe/',
   },
 

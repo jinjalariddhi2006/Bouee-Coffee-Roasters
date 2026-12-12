@@ -254,7 +254,7 @@ export function CompactMenuItem({ item, index = 0 }) {
     >
       <div className="flex items-start gap-4">
         {item.image && (
-          <div className="hidden h-14 w-14 shrink-0 overflow-hidden bg-[#E9DDCC] sm:block" data-no-reveal>
+          <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#E9DDCC] sm:h-14 sm:w-14" data-no-reveal>
             <img
               src={item.image}
               alt={item.name}
