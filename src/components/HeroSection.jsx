@@ -114,7 +114,7 @@ export function HeroSection() {
 
             <motion.ul
               variants={fadeRise}
-              className="mt-12 flex flex-wrap items-center gap-y-3 text-[10px] uppercase tracking-[0.16em] text-[#38251E]/70 sm:mt-16"
+              className="mt-10 flex flex-wrap items-center gap-y-3 text-[10px] uppercase tracking-[0.16em] text-[#38251E]/70 sm:mt-14"
             >
               {heroFacts.map((fact, index) => (
                 <li key={fact} className="flex items-center">
@@ -123,90 +123,96 @@ export function HeroSection() {
                 </li>
               ))}
             </motion.ul>
+
+            <motion.div
+              variants={fadeRise}
+              className="mt-4 inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[#38251E]/60"
+            >
+              <MapPin className="h-3 w-3 text-[#B66F51]" />
+              <span>21.1538° N · 72.7712° E · Piplod</span>
+            </motion.div>
           </motion.div>
 
-          {/* ---- Right: photographic composition -------------------------- */}
-          <div className="relative lg:col-span-6 lg:py-6">
-            <div className="relative h-[68vh] min-h-[460px] sm:h-[72vh] lg:h-full lg:min-h-[780px]">
-              <motion.div
-                initial={prefersReduced ? false : { opacity: 0, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1.2, delay: 0.1, ease: EDITORIAL_EASE }}
-                className="absolute inset-0 overflow-hidden"
-                data-no-reveal
-              >
+          {/* ---- Right: medium editorial photograph composition ----------- */}
+          <div className="relative flex items-center justify-center pb-14 pt-4 lg:col-span-6 lg:py-24">
+            <div className="relative w-full max-w-[430px] sm:max-w-[460px]">
+              <div className="frame-offset relative border border-[#38251E]/12 bg-[#FFFDF8] p-2.5 shadow-[0_26px_65px_-30px_rgba(36,25,20,0.38)]">
                 <motion.div
-                  style={prefersReduced ? undefined : { y: imageY, scale: imageScale }}
-                  className="absolute inset-[-6%]"
+                  initial={prefersReduced ? false : { opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 1.15, delay: 0.1, ease: EDITORIAL_EASE }}
+                  className="relative h-[360px] overflow-hidden bg-[#E9DDCC] sm:h-[420px] lg:h-[455px]"
+                  data-no-reveal
                 >
-                  <motion.img
-                    src="/assets/interior/dining-room-interior.jpg"
-                    alt="Warm sunlit dining room with oak tables at Bouée Coffee Roasters in Piplod"
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="async"
-                    initial={
-                      prefersReduced
-                        ? false
-                        : { opacity: 0, scale: 1.14, filter: 'blur(14px)' }
-                    }
-                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 1.5, delay: 0.16, ease: EDITORIAL_EASE }}
-                    className="h-full w-full object-cover object-center"
-                  />
-                </motion.div>
-
-                {/* Liquid pour veil — a cream blob opens over the photograph. */}
-                {!prefersReduced && (
-                  <>
-                    <motion.span
-                      aria-hidden="true"
-                      initial={{ opacity: 1, scale: 1.02, rotate: -3 }}
-                      animate={{ opacity: 0, scale: 1.65, rotate: 4 }}
-                      transition={{ duration: 1.35, delay: 0.18, ease: EDITORIAL_EASE }}
-                      className="pointer-events-none absolute inset-[-32%] bg-[#F7F1E7]"
-                      style={{ borderRadius: '56% 44% 48% 52% / 50% 46% 54% 50%' }}
+                  <motion.div
+                    style={prefersReduced ? undefined : { y: imageY, scale: imageScale }}
+                    className="absolute inset-[-6%]"
+                  >
+                    <motion.img
+                      src="/assets/interior/dining-room-interior.jpg"
+                      alt="Warm sunlit dining room with oak tables at Bouée Coffee Roasters in Piplod"
+                      loading="eager"
+                      fetchpriority="high"
+                      decoding="async"
+                      initial={
+                        prefersReduced
+                          ? false
+                          : { opacity: 0, scale: 1.12, filter: 'blur(12px)' }
+                      }
+                      animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                      transition={{ duration: 1.4, delay: 0.16, ease: EDITORIAL_EASE }}
+                      className="h-full w-full object-cover object-center"
                     />
-                    <motion.span
-                      aria-hidden="true"
-                      initial={{ opacity: 0.5, scale: 0.86 }}
-                      animate={{ opacity: 0, scale: 1.26 }}
-                      transition={{ duration: 1.05, delay: 0.32, ease: EDITORIAL_EASE }}
-                      className="pointer-events-none absolute inset-[-16%] bg-[#E9DDCC]"
-                      style={{ borderRadius: '44% 56% 62% 38% / 46% 60% 40% 54%' }}
-                    />
-                  </>
-                )}
+                  </motion.div>
 
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241914]/55 via-transparent to-[#241914]/10" />
+                  {/* Liquid pour veil — a cream blob opens over the photograph. */}
+                  {!prefersReduced && (
+                    <>
+                      <motion.span
+                        aria-hidden="true"
+                        initial={{ opacity: 1, scale: 1.02, rotate: -3 }}
+                        animate={{ opacity: 0, scale: 1.65, rotate: 4 }}
+                        transition={{ duration: 1.35, delay: 0.18, ease: EDITORIAL_EASE }}
+                        className="pointer-events-none absolute inset-[-32%] bg-[#F7F1E7]"
+                        style={{ borderRadius: '56% 44% 48% 52% / 50% 46% 54% 50%' }}
+                      />
+                      <motion.span
+                        aria-hidden="true"
+                        initial={{ opacity: 0.5, scale: 0.86 }}
+                        animate={{ opacity: 0, scale: 1.26 }}
+                        transition={{ duration: 1.05, delay: 0.32, ease: EDITORIAL_EASE }}
+                        className="pointer-events-none absolute inset-[-16%] bg-[#E9DDCC]"
+                        style={{ borderRadius: '44% 56% 62% 38% / 46% 60% 40% 54%' }}
+                      />
+                    </>
+                  )}
 
-                <motion.div
-                  initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 1.05, ease: EDITORIAL_EASE }}
-                  className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-7"
-                >
-                  <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#E9DDCC]/80">
-                      The dining room
-                    </p>
-                    <p className="mt-1 font-serif text-2xl italic leading-tight text-[#FFFDF8] sm:text-3xl">
-                      Made for unhurried hours.
-                    </p>
-                  </div>
-                  <span className="hidden h-10 w-px bg-[#FFFDF8]/35 sm:block" />
-                  <p className="hidden max-w-[9rem] text-right font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-[#E9DDCC]/65 sm:block">
-                    Oak tables, warm light, and the smell of fresh roast.
-                  </p>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241914]/65 via-transparent to-[#241914]/10" />
+
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.95, ease: EDITORIAL_EASE }}
+                    className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-5"
+                  >
+                    <div className="pl-28 sm:pl-32">
+                      <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-[#E9DDCC]/80">
+                        The dining room
+                      </p>
+                      <p className="mt-1 font-serif text-xl italic leading-tight text-[#FFFDF8] sm:text-2xl">
+                        Made for unhurried hours.
+                      </p>
+                    </div>
+                  </motion.div>
                 </motion.div>
-              </motion.div>
+              </div>
 
-              {/* Overlapping cold brew frame */}
+              {/* Overlapping cold brew frame (compact) */}
               <motion.div
-                initial={prefersReduced ? false : { opacity: 0, y: 32, rotate: -3 }}
-                animate={{ opacity: 1, y: 0, rotate: 0 }}
-                transition={{ duration: 1, delay: 0.72, ease: EDITORIAL_EASE }}
-                className="absolute -left-2 bottom-24 w-[8.5rem] border border-[#38251E]/10 bg-[#FFFDF8] p-1.5 shadow-[0_22px_50px_-24px_rgba(36,25,20,0.55)] sm:w-40 lg:-left-10 lg:bottom-28 lg:w-44"
+                initial={prefersReduced ? false : { opacity: 0, y: 26, rotate: -3 }}
+                animate={{ opacity: 1, y: 0, rotate: -1.5 }}
+                transition={{ duration: 0.95, delay: 0.65, ease: EDITORIAL_EASE }}
+                className="absolute -bottom-5 -left-2 z-10 w-28 border border-[#38251E]/12 bg-[#FFFDF8] p-1.5 shadow-[0_20px_44px_-20px_rgba(36,25,20,0.55)] sm:-left-6 sm:w-32"
                 data-no-reveal
               >
                 <div className="aspect-[4/5] overflow-hidden bg-[#E9DDCC]">
@@ -218,28 +224,28 @@ export function HeroSection() {
                     className="h-full w-full object-cover transition-transform duration-[1000ms] ease-out hover:scale-[1.04]"
                   />
                 </div>
-                <div className="flex items-center justify-between gap-2 px-1 pb-0.5 pt-2">
-                  <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#38251E]/70">
-                    Orange Cold Brew
+                <div className="flex items-center justify-between gap-1 px-0.5 pb-0.5 pt-1.5">
+                  <span className="font-mono text-[7px] uppercase tracking-[0.14em] text-[#38251E]/75">
+                    Cold Brew
                   </span>
-                  <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#9E5329]">
-                    20h
+                  <span className="font-mono text-[7px] uppercase tracking-[0.14em] text-[#9E5329]">
+                    ₹290
                   </span>
                 </div>
               </motion.div>
 
-              {/* Rotating seal with supplied logo */}
+              {/* Rotating seal */}
               <motion.div
                 initial={prefersReduced ? false : { opacity: 0, rotate: -32, scale: 0.92 }}
                 animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                transition={{ duration: 1.1, delay: 0.82, ease: EDITORIAL_EASE }}
-                className="absolute right-4 top-5 text-[#FFFDF8] sm:right-6 sm:top-7 lg:right-8 lg:top-9"
+                transition={{ duration: 1.1, delay: 0.75, ease: EDITORIAL_EASE }}
+                className="absolute -right-3 -top-6 z-10 text-[#38251E] sm:-right-8 sm:-top-8"
               >
-                <BadgeSeal size={112} className="sm:hidden" />
-                <BadgeSeal size={148} className="hidden sm:block" />
+                <BadgeSeal size={98} tone="dark" className="sm:hidden" />
+                <BadgeSeal size={120} tone="dark" className="hidden sm:block" />
               </motion.div>
 
-              <span className="vertical-text absolute -right-1 top-1/2 hidden -translate-y-1/2 font-mono text-[9px] uppercase tracking-[0.3em] text-[#FFFDF8]/75 xl:block">
+              <span className="vertical-text absolute -right-7 top-1/2 hidden -translate-y-1/2 font-mono text-[8px] uppercase tracking-[0.28em] text-[#38251E]/55 xl:block">
                 Rawalvasya Estate · Since 2025
               </span>
             </div>
@@ -279,11 +285,6 @@ export function HeroSection() {
             textClassName="font-mono text-[10px] uppercase tracking-[0.24em] text-[#E9DDCC]/80"
           />
         </div>
-      </div>
-
-      <div className="absolute right-6 top-24 hidden items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#38251E]/70 xl:flex">
-        <MapPin className="h-3.5 w-3.5 text-[#B66F51]" />
-        <span>21.1538° N · 72.7712° E</span>
       </div>
     </section>
   );

@@ -25,32 +25,34 @@ export function StorySection({ chapter, index = 0 }) {
       ref={articleRef}
       className="group border-t border-[#38251E]/14 py-14 lg:py-20"
     >
-      <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-14">
+      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <motion.div
           style={reduced ? undefined : { y: imageDrift }}
-          className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}
+          className={`mx-auto w-full max-w-[460px] lg:col-span-5 ${reverse ? 'lg:order-2' : ''}`}
         >
-          <LiquidImage
-            src={chapter.image}
-            alt={chapter.imageAlt || chapter.title}
-            className="aspect-[4/5]"
-            imgClassName="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]"
-            delay={0.04}
-          />
+          <div className="border border-[#38251E]/12 bg-[#FFFDF8] p-2.5 shadow-[0_22px_54px_-28px_rgba(36,25,20,0.34)]">
+            <LiquidImage
+              src={chapter.image}
+              alt={chapter.imageAlt || chapter.title}
+              className="aspect-[5/4]"
+              imgClassName="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]"
+              delay={0.04}
+            />
+          </div>
           <motion.div
             style={reduced ? undefined : { y: captionDrift }}
-            className="mt-2.5 flex items-center justify-between gap-4"
+            className="mt-3 flex items-center justify-between gap-4 px-0.5"
           >
-            <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#38251E]/70">
+            <p className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#38251E]/70">
               {chapter.imageAlt || chapter.title}
             </p>
-            <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#38251E]/70">
+            <span className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-[#9E5329]">
               Plate {String(index + 1).padStart(2, '0')}
             </span>
           </motion.div>
         </motion.div>
 
-        <div className={`lg:col-span-6 ${reverse ? 'lg:order-1 lg:pr-4' : 'lg:pl-4'}`}>
+        <div className={`lg:col-span-7 ${reverse ? 'lg:order-1 lg:pr-4' : 'lg:pl-4'}`}>
           <ScrollReveal>
             <div className="flex items-baseline justify-between gap-4">
               <p className="editorial-label text-[#9E5329]">{chapter.eyebrow}</p>

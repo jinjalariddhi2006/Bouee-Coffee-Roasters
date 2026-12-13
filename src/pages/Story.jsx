@@ -89,9 +89,9 @@ export default function Story() {
         </div>
       </section>
 
-      {/* Hero triptych */}
-      <section className="bg-[#F7F1E7] pb-4">
-        <div className="mx-auto grid max-w-[1480px] gap-3 px-5 sm:grid-cols-3 sm:px-8 lg:px-10">
+      {/* Hero triptych (balanced modern editorial frames) */}
+      <section className="bg-[#F7F1E7] pb-8">
+        <div className="mx-auto grid max-w-[1340px] gap-5 px-5 sm:grid-cols-3 sm:px-8 lg:px-10">
           {[
             {
               src: '/assets/ambience/ratnagiri-estate-entry.jpg',
@@ -109,15 +109,17 @@ export default function Story() {
               caption: 'The bar · Rawalvasya Estate',
             },
           ].map((frame, index) => (
-            <div key={frame.src} className={index === 1 ? 'sm:-mt-6' : ''}>
-              <ParallaxImage
-                src={frame.src}
-                alt={frame.alt}
-                className="aspect-[4/5]"
-                range={22}
-                priority={index === 0}
-              />
-              <p className="mt-2 font-mono text-[8px] uppercase tracking-[0.16em] text-[#38251E]/70">
+            <div key={frame.src} className={index === 1 ? 'sm:-mt-4' : ''}>
+              <div className="border border-[#38251E]/12 bg-[#FFFDF8] p-2 shadow-[0_18px_44px_-28px_rgba(36,25,20,0.35)]">
+                <ParallaxImage
+                  src={frame.src}
+                  alt={frame.alt}
+                  className="aspect-[5/4]"
+                  range={18}
+                  priority={index === 0}
+                />
+              </div>
+              <p className="mt-2.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#38251E]/70">
                 {frame.caption}
               </p>
             </div>
@@ -164,20 +166,20 @@ export default function Story() {
                   key={partner.estate}
                   className="grid items-center gap-7 border-t border-[#E9DDCC]/12 py-9 lg:grid-cols-12 lg:gap-12 lg:py-11"
                 >
-                  <div className={`lg:col-span-4 ${reverse ? 'lg:order-2' : ''}`}>
-                    <div className="overflow-hidden bg-[#38251E]">
-                      <div className="aspect-[4/3]">
+                  <div className={`mx-auto w-full max-w-[420px] lg:col-span-5 ${reverse ? 'lg:order-2' : ''}`}>
+                    <div className="overflow-hidden border border-[#E9DDCC]/15 bg-[#38251E] p-2 shadow-[0_22px_50px_-28px_rgba(0,0,0,0.55)]">
+                      <div className="aspect-[5/4] overflow-hidden">
                         <img
                           src={partner.image}
                           alt={partner.estate}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out hover:scale-[1.035]"
+                          className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out hover:scale-[1.04]"
                         />
                       </div>
                     </div>
                   </div>
 
-                  <div className={`lg:col-span-7 ${reverse ? 'lg:order-1' : 'lg:col-start-6'}`}>
+                  <div className={`lg:col-span-7 ${reverse ? 'lg:order-1' : ''}`}>
                     <div className="flex items-baseline justify-between gap-4">
                       <div className="flex items-baseline gap-4">
                         <span className="font-serif text-2xl font-light text-[#9E5329]">
@@ -251,8 +253,8 @@ export default function Story() {
                       {stage.step}
                     </span>
                   </div>
-                  <div className="mt-4 overflow-hidden bg-[#E9DDCC]">
-                    <div className={index === 1 ? 'aspect-[4/5]' : 'aspect-[4/4.4]'}>
+                  <div className="mt-4 overflow-hidden border border-[#38251E]/12 bg-[#FFFDF8] p-2 shadow-sm">
+                    <div className="aspect-[5/4] overflow-hidden bg-[#E9DDCC]">
                       <img
                         src={stage.image}
                         alt={stage.title}

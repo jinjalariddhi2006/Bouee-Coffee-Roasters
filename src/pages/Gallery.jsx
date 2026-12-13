@@ -12,18 +12,14 @@ import { brandInfo } from '../data/brandData';
 const groupAliases = {
   All: 'All',
   Food: 'Food',
-  Coffee: 'Coffee',
-  Drinks: 'Drinks',
   Interior: 'Interior',
-  Ambience: 'Ambience',
-  'Café Experience': 'Ambience',
 };
 
 const journalFacts = [
-  { value: '101', label: 'Archive frames' },
-  { value: '04', label: 'Rooms & kitchens' },
-  { value: '06', label: 'Origins & estates' },
-  { value: '24', label: 'Months of pouring' },
+  { value: '12', label: 'Curated frames' },
+  { value: '06', label: 'Kitchen plates' },
+  { value: '06', label: 'Interior spaces' },
+  { value: '02', label: 'Moving streams' },
 ];
 
 export default function Gallery() {
@@ -56,8 +52,8 @@ export default function Gallery() {
                 <span className="block italic text-[#9E5329]">the roastery.</span>
               </h1>
               <p className="mt-7 max-w-2xl text-base leading-relaxed text-[#38251E]/75 sm:text-lg">
-                No stock photography, no seasonal clutter. Just the rooms, plates, pours and origin
-                journeys that make a morning at Bouée feel like a morning at Bouée.
+                A focused edit of plated food and sunlit rooms inside Bouée — drifting continuously
+                across two opposite streams. Hover to pause, or click any frame to inspect.
               </p>
             </ScrollReveal>
 

@@ -9,6 +9,7 @@ const signatureBrews = [
   {
     id: 'orange-cold-brew',
     label: 'Orange Cold Brew',
+    priceINR: 290,
     category: 'Bestseller · 20-hour fermented',
     headline: 'Bright citrus lifted over bold, slow-steeped coffee.',
     description:
@@ -20,6 +21,7 @@ const signatureBrews = [
   {
     id: 'dutch-coffee',
     label: 'Dutch Coffee',
+    priceINR: 310,
     category: '9-hour slow ice drip',
     headline: 'Nine hours. Hundreds of drips. One syrupy cup.',
     description:
@@ -31,6 +33,7 @@ const signatureBrews = [
   {
     id: 'tiramisu-latte',
     label: 'Tiramisu Latte',
+    priceINR: 310,
     category: 'Signature espresso dessert',
     headline: 'Layered espresso, cocoa and velvety mascarpone cream.',
     description:
@@ -42,6 +45,7 @@ const signatureBrews = [
   {
     id: 'sunlite-cold-brew',
     label: 'Sunlite Cold Brew',
+    priceINR: 280,
     category: 'Apple juice & roastery brew',
     headline: 'Crisp cold brew meets bright pressed apple.',
     description:
@@ -53,6 +57,7 @@ const signatureBrews = [
   {
     id: 'blueberry-matcha',
     label: 'Blueberry Matcha',
+    priceINR: 330,
     category: 'Ceremonial matcha bar',
     headline: 'Earthy whisked matcha over house blueberry compote.',
     description:
@@ -139,10 +144,10 @@ export function CoffeeShowcase() {
             transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
             className="mt-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
           >
-            {/* Photographs */}
-            <div className="grid gap-3 sm:grid-cols-12 lg:col-span-7">
+            {/* Photographs (medium landscape frames, not tall) */}
+            <div className="grid items-center gap-3 sm:grid-cols-12 lg:col-span-6">
               <div className="overflow-hidden bg-[#38251E] sm:col-span-7">
-                <div className="aspect-[4/5]">
+                <div className="aspect-[4/3]">
                   <img
                     src={active.image}
                     alt={active.label}
@@ -152,7 +157,7 @@ export function CoffeeShowcase() {
               </div>
               <div className="hidden flex-col justify-between sm:col-span-5 sm:flex">
                 <div className="overflow-hidden bg-[#38251E]">
-                  <div className="aspect-[4/5]">
+                  <div className="aspect-[4/3]">
                     <img
                       src={active.secondaryImage}
                       alt={`${active.label} detail`}
@@ -167,7 +172,7 @@ export function CoffeeShowcase() {
             </div>
 
             {/* Copy */}
-            <div className="lg:col-span-5 lg:pl-2">
+            <div className="lg:col-span-6 lg:pl-4">
               <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.2em] text-[#C98A6B]">
                 <span className="h-px w-8 bg-[#B66F51]/60" />
                 {active.category}
@@ -200,8 +205,8 @@ export function CoffeeShowcase() {
                   Explore all brews
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#E9DDCC]/60">
-                  In-café menu · Priced at the counter
+                <span className="font-serif text-xl font-medium text-[#E9DDCC]">
+                  ₹{active.priceINR.toLocaleString('en-IN')}
                 </span>
               </div>
             </div>

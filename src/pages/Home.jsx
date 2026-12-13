@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Instagram, Flame, Quote } from 'lucide-react';
@@ -10,25 +10,18 @@ import { SectionHeading } from '../components/SectionHeading';
 import { ScrollReveal, EDITORIAL_EASE } from '../components/ScrollReveal';
 import { ParallaxImage } from '../components/ParallaxImage';
 import { LineSpiral } from '../components/LineSpiral';
-import { DriftWall } from '../components/DriftWall';
 import { Marquee } from '../components/Marquee';
 import { BadgeSeal } from '../components/BadgeSeal';
 import { Magnetic } from '../components/Magnetic';
-import { brandInfo, philosophyPillars, communityMoments } from '../data/brandData';
+import { brandInfo, communityMoments } from '../data/brandData';
 import { menuItems } from '../data/menuData';
-
-const houseStats = [
-  { value: '04', label: 'Families, one lifeline' },
-  { value: '1,200m', label: 'Origin altitude, Chikmagalur' },
-  { value: '20h', label: 'Cold brew steep, never rushed' },
-  { value: '01', label: 'Probat drum roaster, in-house' },
-];
 
 const foodEdit = [
   {
     id: 'avocado-burrata-croissant',
     eyebrow: 'Viennoiserie · Morning',
     title: 'Avocado Burrata Croissant',
+    priceINR: 390,
     note: 'Flaky butter croissant, smashed avocado, soft burrata.',
     description:
       'Hand-laminated butter croissant layered with ripe avocado and creamy burrata — rich without feeling heavy, and an instant Piplod breakfast ritual.',
@@ -40,6 +33,7 @@ const foodEdit = [
     id: 'pillow-taco',
     eyebrow: 'Small Plates · All Day',
     title: 'Pillow Taco',
+    priceINR: 340,
     note: 'Soft shell, crunchy avocado, house hot sauce.',
     description:
       'Soft pillow tacos filled with crunchy avocado, house hot sauce, cool sour cream and crisp lettuce, served alongside tangy salsa.',
@@ -51,6 +45,7 @@ const foodEdit = [
     id: 'caramelised-onion-pasta',
     eyebrow: 'Pasta · Kitchen Signature',
     title: 'Caramelised Onion Pasta',
+    priceINR: 460,
     note: 'Slow-cooked onion cream, silky spaghetti, parmesan.',
     description:
       'Silky spaghetti folded into patiently slow-cooked caramelised onion cream sauce and plated fresh from the kitchen pass.',
@@ -62,6 +57,7 @@ const foodEdit = [
     id: 'truffle-pizza',
     eyebrow: 'Pizza · From the Oven',
     title: 'Truffle Pizza',
+    priceINR: 560,
     note: 'Airy fermented crust, mozzarella, aromatic truffle.',
     description:
       'Built on a New York–style base with a light, airy Neapolitan-style crust and finished with a rich aromatic truffle glaze.',
@@ -73,6 +69,7 @@ const foodEdit = [
     id: 'soya-kheema-pav',
     eyebrow: 'Comfort · Founder’s Favourite',
     title: 'Soya Kheema Pav',
+    priceINR: 340,
     note: 'Slow-cooked Bombay spices, warm buttered pav.',
     description:
       'Slow-cooked spiced plant-based soy kheema paired with warm buttered pav — simple, soulful, and a beloved all-day comfort at Bouée.',
@@ -86,6 +83,7 @@ const seasonalTable = [
   {
     label: 'Mango Season',
     title: 'Mango & Burrata Sourdough',
+    priceINR: 410,
     copy: 'Toasted sourdough, creamy burrata, ripe mango and micro-greens.',
     image: '/assets/food/mango-burrata-sourdough.jpg',
     to: '/menu?category=breakfast',
@@ -93,6 +91,7 @@ const seasonalTable = [
   {
     label: 'The Matcha Bar',
     title: 'Mango Matcha',
+    priceINR: 340,
     copy: 'Golden mango over earthy ceremonial matcha and cold milk.',
     image: '/assets/beverages/mango-matcha.jpg',
     to: '/menu?category=matcha',
@@ -100,6 +99,7 @@ const seasonalTable = [
   {
     label: 'Limited Reserve',
     title: 'Gold Barrel Aged',
+    priceINR: 1620,
     copy: 'Whiskey-barrel aged Gold Label Reserve, poured as V60 or cold brew.',
     image: '/assets/coffee/gold-barrel-aged.jpg',
     to: '/menu?category=roastery-beans',
@@ -107,45 +107,11 @@ const seasonalTable = [
   {
     label: 'Morning Pairing',
     title: 'Mustard Croissant & Orange Mocha',
+    priceINR: 260,
     copy: 'Warm savoury pastry beside our bright orange-zest espresso.',
     image: '/assets/food/mustard-croissant-pairing.jpg',
     to: '/menu?category=croissants',
   },
-];
-
-const driftWallFrames = [
-  { src: '/assets/coffee/orange-cold-brew.jpg', alt: 'Orange Cold Brew' },
-  { src: '/assets/food/avocado-burrata-croissant.jpg', alt: 'Avocado Burrata Croissant' },
-  { src: '/assets/interior/dining-room-interior.jpg', alt: 'The dining room' },
-  { src: '/assets/beverages/mango-matcha.jpg', alt: 'Mango Matcha' },
-  { src: '/assets/coffee/probat-roaster-hero.jpg', alt: 'The in-house Probat roaster' },
-  { src: '/assets/food/pillow-taco-overhead.jpg', alt: 'Pillow Taco' },
-  { src: '/assets/coffee/latte-art-pour.jpg', alt: 'Latte art at the bar' },
-  { src: '/assets/food/truffle-pizza.jpg', alt: 'Truffle Pizza' },
-  { src: '/assets/ambience/table-service-sunlight.jpg', alt: 'Lunch in the sun' },
-  { src: '/assets/coffee/dutch-coffee-tower.jpg', alt: 'The Dutch coffee tower' },
-  { src: '/assets/food/butter-croissant-coffee.jpg', alt: 'Butter croissant and coffee' },
-  { src: '/assets/interior/outdoor-patio-seating.jpg', alt: 'The courtyard' },
-  { src: '/assets/food/house-tiramisu-cup.jpg', alt: 'House tiramisu' },
-  { src: '/assets/coffee/espresso-extraction-macro.jpg', alt: 'Espresso extraction' },
-  { src: '/assets/food/mix-berry-smoothie-bowl.jpg', alt: 'Mix berry smoothie bowl' },
-  { src: '/assets/interior/cafe-counter-bakery.jpg', alt: 'The bakery counter' },
-  { src: '/assets/beverages/ceremonial-iced-matcha.jpg', alt: 'Ceremonial iced matcha' },
-  { src: '/assets/food/pesto-pasta-plating.jpg', alt: 'Basil pesto pasta' },
-  { src: '/assets/coffee/v60-pour-over.jpg', alt: 'V60 pour over' },
-  { src: '/assets/food/rise-and-tide-spread.jpg', alt: 'The Rise & Tide breakfast spread' },
-  { src: '/assets/ambience/slow-mornings-laptop.jpg', alt: 'Slow mornings at Bouée' },
-  { src: '/assets/coffee/fresh-roasted-beans-drop.jpg', alt: 'Freshly roasted beans' },
-  { src: '/assets/food/sweet-chilly-burger.jpg', alt: 'Sweet Chilly Burger' },
-  { src: '/assets/interior/barista-counter-overhead.jpg', alt: 'The barista counter' },
-  { src: '/assets/food/croissant-matcha-cup.jpg', alt: 'Croissant and matcha' },
-  { src: '/assets/coffee/barista-cold-brew-craft.jpg', alt: 'Cold brew being crafted' },
-  { src: '/assets/food/soya-kheema-pav.jpg', alt: 'Soya Kheema Pav' },
-  { src: '/assets/beverages/blueberry-matcha.jpg', alt: 'Blueberry Matcha' },
-  { src: '/assets/ambience/open-kitchen-team.jpg', alt: 'The open kitchen' },
-  { src: '/assets/food/mango-burrata-sourdough.jpg', alt: 'Mango and burrata sourdough' },
-  { src: '/assets/coffee/gold-barrel-roaster.jpg', alt: 'Gold Barrel reserve' },
-  { src: '/assets/ambience/croissant-matcha-window.jpg', alt: 'Croissant and matcha by the window' },
 ];
 
 const instagramJournalFrames = [
@@ -159,13 +125,34 @@ const instagramJournalFrames = [
 
 function FoodEdit() {
   const [activeId, setActiveId] = useState(foodEdit[0].id);
+  const [paused, setPaused] = useState(false);
   const prefersReduced = useReducedMotion();
-  const active = foodEdit.find((dish) => dish.id === activeId) || foodEdit[0];
+  const activeIndex = Math.max(
+    0,
+    foodEdit.findIndex((dish) => dish.id === activeId)
+  );
+  const active = foodEdit[activeIndex] || foodEdit[0];
+  const nextDish = foodEdit[(activeIndex + 1) % foodEdit.length];
+
+  useEffect(() => {
+    if (paused || prefersReduced) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveId((prev) => {
+        const idx = foodEdit.findIndex((d) => d.id === prev);
+        return foodEdit[(idx + 1) % foodEdit.length].id;
+      });
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [paused, prefersReduced]);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+    <div
+      className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       {/* Interactive index */}
-      <div className="order-2 lg:order-1 lg:col-span-5">
+      <div className="order-2 lg:order-1 lg:col-span-6">
         <div className="border-t border-[#38251E]/14">
           {foodEdit.map((dish, index) => {
             const isActive = dish.id === activeId;
@@ -196,13 +183,18 @@ function FoodEdit() {
                       >
                         {dish.title}
                       </h3>
-                      <ArrowUpRight
-                        className={`h-4 w-4 shrink-0 transition-all duration-300 ${
-                          isActive
-                            ? 'rotate-0 text-[#B66F51] opacity-100'
-                            : '-rotate-45 text-[#38251E]/30 opacity-0 group-hover:opacity-60'
-                        }`}
-                      />
+                      <div className="flex shrink-0 items-center gap-3">
+                        <span className="font-serif text-lg font-medium text-[#241914]">
+                          ₹{dish.priceINR}
+                        </span>
+                        <ArrowUpRight
+                          className={`h-4 w-4 shrink-0 transition-all duration-300 ${
+                            isActive
+                              ? 'rotate-0 text-[#B66F51] opacity-100'
+                              : '-rotate-45 text-[#38251E]/30 opacity-0 group-hover:opacity-60'
+                          }`}
+                        />
+                      </div>
                     </div>
                     <p className="mt-1 text-sm text-[#38251E]/70">{dish.note}</p>
                   </div>
@@ -212,7 +204,7 @@ function FoodEdit() {
           })}
         </div>
 
-        <div className="mt-7 min-h-[7.5rem]">
+        <div className="mt-7 min-h-[7rem]">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
@@ -221,8 +213,10 @@ function FoodEdit() {
               exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
             >
-              <p className="editorial-label text-[#9E5329]">{active.eyebrow}</p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#38251E]/75">
+              <p className="editorial-label text-[#9E5329]">
+                {active.eyebrow} · ₹{active.priceINR}
+              </p>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#38251E]/75">
                 {active.description}
               </p>
               <Link
@@ -237,50 +231,59 @@ function FoodEdit() {
         </div>
       </div>
 
-      {/* Active photograph */}
-      <div className="order-1 lg:order-2 lg:col-span-7">
-        <div className="frame-offset frame-offset--left relative border border-[#38251E]/12 bg-[#FFFDF8] p-2.5" data-no-reveal>
-          <div className="relative aspect-[4/5] overflow-hidden bg-[#E9DDCC] sm:aspect-[5/4] lg:aspect-[4/4.6]">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={active.id}
-                src={active.image}
-                alt={active.title}
-                loading="lazy"
-                decoding="async"
-                initial={prefersReduced ? false : { opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={prefersReduced ? undefined : { opacity: 0 }}
-                transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            </AnimatePresence>
-
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#18100C]/80 via-[#18100C]/18 to-transparent px-5 pb-5 pt-16">
-              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#E9DDCC]/75">
-                {active.eyebrow}
-              </p>
-              <p className="mt-1.5 font-serif text-2xl italic leading-tight text-[#FFFDF8] sm:text-3xl">
-                {active.title}
-              </p>
+      {/* Screen-proportioned stacked interactive tasting deck */}
+      <div className="order-1 flex flex-col items-center lg:order-2 lg:col-span-6">
+        <div className="relative mx-auto w-full max-w-[clamp(285px,36vw,470px)] px-2 pt-3">
+          {/* Peeking next plate card behind */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-6 -top-1 bottom-8 rotate-[2.6deg] border border-[#38251E]/10 bg-[#F7F1E7] p-2.5 opacity-80 shadow-sm transition-transform duration-700"
+          >
+            <div className="aspect-[4/3] overflow-hidden bg-[#E9DDCC] opacity-45">
+              <img src={nextDish.image} alt="" className="h-full w-full object-cover" />
             </div>
           </div>
+
+          {/* Active framed plate */}
+          <motion.div
+            whileHover={prefersReduced ? undefined : { y: -4 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+            className="relative z-10 border border-[#38251E]/14 bg-[#FFFDF8] p-2.5 shadow-[0_24px_56px_-26px_rgba(36,25,20,0.4)] sm:p-3"
+            data-no-reveal
+          >
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#E9DDCC]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={active.id}
+                  src={active.image}
+                  alt={active.title}
+                  loading="lazy"
+                  decoding="async"
+                  initial={prefersReduced ? false : { opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={prefersReduced ? undefined : { opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-3 px-1 pb-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#38251E]/80">
+              <span className="truncate">{active.title}</span>
+              <span className="shrink-0 font-semibold text-[#9E5329]">₹{active.priceINR}</span>
+            </div>
+          </motion.div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5">
-            {active.notes.map((note) => (
-              <span
-                key={note}
-                className="border border-[#38251E]/14 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#38251E]/75"
-              >
-                {note}
-              </span>
-            ))}
-          </div>
-          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#38251E]/70">
-            In-café menu
-          </span>
+        <div className="mt-5 flex max-w-[460px] flex-wrap justify-center gap-1.5">
+          {active.notes.map((note) => (
+            <span
+              key={note}
+              className="border border-[#38251E]/14 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#38251E]/75"
+            >
+              {note}
+            </span>
+          ))}
         </div>
       </div>
     </div>
@@ -382,43 +385,8 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-
-              <div className="mt-6 grid grid-cols-3 items-center gap-4 border-t border-[#38251E]/14 pt-5">
-                <div>
-                  <p className="font-serif text-3xl leading-none text-[#241914]">8 AM</p>
-                  <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-[#38251E]/70">
-                    Doors open daily
-                  </p>
-                </div>
-                <div>
-                  <p className="font-serif text-3xl leading-none text-[#241914]">11 AM</p>
-                  <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-[#38251E]/70">
-                    Breakfast ends
-                  </p>
-                </div>
-                <div>
-                  <p className="font-serif text-3xl leading-none text-[#241914]">12:30</p>
-                  <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-[#38251E]/70">
-                    Last table, AM
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
-
-          {/* Facts strip */}
-          <ScrollReveal className="mt-14 grid grid-cols-2 gap-y-8 border-y border-[#38251E]/14 py-8 sm:grid-cols-4 sm:divide-x sm:divide-[#38251E]/12">
-            {houseStats.map((stat, index) => (
-              <div key={stat.label} className={`sm:px-6 ${index === 0 ? 'sm:pl-0' : ''}`}>
-                <p className="font-serif text-3xl font-light leading-none text-[#9E5329] sm:text-4xl">
-                  {stat.value}
-                </p>
-                <p className="mt-2 max-w-[10rem] font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-[#38251E]/70">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </ScrollReveal>
         </div>
       </section>
 
@@ -451,60 +419,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04 · Philosophy */}
-      <section className="relative overflow-hidden border-y border-[#38251E]/12 bg-[#F7F1E7] py-20 lg:py-28">
-        <div className="pointer-events-none absolute -right-32 -top-20 hidden h-[520px] w-[520px] opacity-[0.12] lg:block">
-          <LineSpiral lines={6} density={420} />
-        </div>
-
-        <div className="relative mx-auto max-w-[1480px] px-5 sm:px-8 lg:px-10">
-          <SectionHeading
-            eyebrow="04 · Our Philosophy"
-            title="Rooted in origin."
-            accent="Defined by the journey."
-            description="Four beliefs shape everything we roast, brew and plate in Piplod."
-            index="04"
-          />
-
-          <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
-            {philosophyPillars.map((pillar, index) => (
-              <ScrollReveal key={pillar.number} delay={index * 0.06} className="group">
-                <div className="flex items-end justify-between">
-                  <span className="font-serif text-[3.4rem] font-light leading-[0.7] text-[#38251E]/15">
-                    {pillar.number}
-                  </span>
-                  <span className="max-w-[9rem] text-right font-mono text-[8px] uppercase leading-relaxed tracking-[0.16em] text-[#9E5329]">
-                    {pillar.eyebrow}
-                  </span>
-                </div>
-                <div className="mt-5 overflow-hidden bg-[#E9DDCC]">
-                  <div className={index % 2 === 0 ? 'aspect-[4/5]' : 'aspect-[4/4]'}>
-                    <img
-                      src={pillar.image}
-                      alt={pillar.caption}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.045]"
-                    />
-                  </div>
-                </div>
-                <h3 className="mt-5 font-serif text-2xl leading-tight text-[#241914]">{pillar.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#38251E]/72">{pillar.description}</p>
-                <p className="mt-4 border-t border-[#38251E]/12 pt-3 font-mono text-[8px] uppercase leading-relaxed tracking-[0.14em] text-[#38251E]/70">
-                  {pillar.caption}
-                </p>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 05 · Roastery experience */}
+      {/* 04 · Roastery experience */}
       <section className="relative overflow-hidden bg-[#38251E] py-20 text-[#F7F1E7] lg:py-28">
         <div className="pointer-events-none absolute inset-0 paper-grain-dark opacity-60" />
         <div className="relative mx-auto max-w-[1480px] px-5 sm:px-8 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <ScrollReveal className="lg:col-span-5">
-              <p className="editorial-label text-[#C98A6B]">05 · The Experiential Roastery</p>
+              <p className="editorial-label text-[#C98A6B]">04 · The Experiential Roastery</p>
               <h2 className="type-section mt-6 font-normal text-balance text-[#FFFDF8]">
                 See it roasted.
                 <span className="block italic text-[#E9DDCC]">Smell it fresh.</span>
@@ -521,7 +442,7 @@ export default function Home() {
                     Verified releases · 220g
                   </p>
                   <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#E9DDCC]/60">
-                    Online pricing
+                    All prices in INR
                   </span>
                 </div>
                 <div className="mt-3 divide-y divide-[#E9DDCC]/12">
@@ -609,40 +530,61 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 06 · Seasonal table */}
-      <section className="bg-[#E9DDCC]/55 py-20 lg:py-28">
+      {/* 05 · Seasonal table (animated float & interactive hover) */}
+      <section className="overflow-hidden bg-[#E9DDCC]/55 py-20 lg:py-28">
         <div className="mx-auto max-w-[1480px] px-5 sm:px-8 lg:px-10">
-          <SectionHeading
-            eyebrow="06 · Seasonal Table"
-            title="What is pouring"
-            accent="right now"
-            description="A rotating edit of fruit-led plates, matcha and small-batch reserves. When it is gone, it is gone."
-            index="06"
-          />
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <SectionHeading
+              eyebrow="05 · Seasonal Table"
+              title="What is pouring"
+              accent="right now"
+              description="A rotating edit of fruit-led plates, matcha and small-batch reserves. When it is gone, it is gone."
+              index="05"
+            />
+            <span className="inline-flex items-center gap-2 self-start rounded-full border border-[#38251E]/15 bg-[#FFFDF8]/80 px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#9E5329] sm:self-auto">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#9E5329]" />
+              Fresh at the bar
+            </span>
+          </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {seasonalTable.map((item, index) => (
-              <ScrollReveal key={item.title} delay={index * 0.06}>
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.65,
+                  delay: index * 0.09,
+                  ease: EDITORIAL_EASE,
+                }}
+                whileHover={{ y: -10 }}
+                className={index % 2 === 1 ? 'lg:mt-8' : ''}
+              >
                 <Link
                   to={item.to}
-                  className={`group block ${index % 2 === 1 ? 'lg:mt-10' : ''}`}
+                  className="group block h-full border border-transparent p-2 transition-colors duration-500 hover:border-[#38251E]/12 hover:bg-[#FFFDF8]/75 hover:shadow-[0_24px_48px_-28px_rgba(36,25,20,0.35)]"
                 >
-                  <div className="overflow-hidden bg-[#FFFDF8] p-2">
-                    <div className={`overflow-hidden ${index % 3 === 0 ? 'aspect-[4/5]' : 'aspect-[4/4]'}`}>
+                  <div className="relative overflow-hidden bg-[#FFFDF8] p-2">
+                    <div className={`overflow-hidden ${index % 3 === 0 ? 'aspect-[4/4.6]' : 'aspect-square'}`}>
                       <img
                         src={item.image}
                         alt={item.title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+                        className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
                       />
                     </div>
+                    <span className="pointer-events-none absolute right-4 top-4 translate-y-1 rounded-full bg-[#241914]/90 px-2.5 py-1 font-mono text-[9px] font-semibold tracking-[0.12em] text-[#FFFDF8] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      ₹{item.priceINR.toLocaleString('en-IN')}
+                    </span>
                   </div>
-                  <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-[#38251E]/20 pt-3">
+                  <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-[#38251E]/20 pt-3 transition-colors duration-300 group-hover:border-[#9E5329]">
                     <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#9E5329]">
                       {item.label}
                     </span>
-                    <span className="font-mono text-[9px] text-[#38251E]/70">
-                      {String(index + 1).padStart(2, '0')}
+                    <span className="font-serif text-base font-medium text-[#241914]">
+                      ₹{item.priceINR.toLocaleString('en-IN')}
                     </span>
                   </div>
                   <h3 className="mt-1.5 font-serif text-2xl leading-tight text-[#241914] transition-colors group-hover:text-[#9E5329]">
@@ -650,95 +592,18 @@ export default function Home() {
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#38251E]/75">{item.copy}</p>
                 </Link>
-              </ScrollReveal>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 07 · The Bouée Experience — drifting wall of photography */}
-      <section className="relative overflow-hidden bg-[#F7F1E7] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1480px] px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <SectionHeading
-              className="lg:col-span-7"
-              eyebrow="07 · The Bouée Experience"
-              title="Little details,"
-              accent="beautiful flavours."
-              description="Moments worth remembering — coffee, matcha, croissants, desserts, the roastery and the rooms, drifting past like a morning at the café."
-              index="07"
-            />
-            <ScrollReveal className="lg:col-span-5 lg:pb-2">
-              <div className="flex flex-col gap-4 border-t border-[#38251E]/14 pt-5">
-                <p className="max-w-sm font-serif text-xl italic leading-snug text-[#38251E]/80">
-                  One hundred and one genuine frames — no stock, no festival posters, nothing borrowed.
-                </p>
-                <Magnetic strength={0.16}>
-                  <Link
-                    to="/gallery"
-                    className="group inline-flex w-fit items-center gap-2 border border-[#38251E] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#38251E] transition-colors hover:bg-[#38251E] hover:text-[#FFFDF8]"
-                  >
-                    Open the full gallery
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                </Magnetic>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-
-        <div className="mt-10 lg:mt-14">
-          <div className="border-y border-[#38251E]/14 bg-[#E9DDCC]/20">
-            <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-4 px-5 py-3 font-mono text-[9px] uppercase tracking-[0.2em] text-[#38251E]/70 sm:px-8 lg:px-10">
-              <span>The Bouée Experience</span>
-              <span className="hidden lg:block">Coffee · Kitchen · Courtyard · Roastery</span>
-              <span className="hidden md:block lg:hidden">Coffee · Kitchen · Rooms</span>
-              <span className="hidden sm:block">Move your cursor to lean the wall</span>
-              <span className="sm:hidden">Always drifting</span>
-            </div>
-
-            <DriftWall
-              images={driftWallFrames}
-              columns={5}
-              tileWidth={210}
-              tileHeight={140}
-              gap={18}
-              tilt={12}
-              turn={-10}
-              perspective={1200}
-              depth={100}
-              speed={22}
-              direction="up"
-              variance={0.35}
-              parallax={0.35}
-              lift={42}
-              fade={0.65}
-              dim={0.8}
-              pauseOnHover
-              overlayColor="#38251E"
-              fadeColor="#F7F1E7"
-            />
-
-            <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-3 border-t border-[#38251E]/14 px-5 py-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[#38251E]/70 sm:px-8 lg:px-10">
-              <span>Thirty-two frames from the bar, the kitchen, the courtyard &amp; origin</span>
-              <Link
-                to="/gallery"
-                className="group inline-flex items-center gap-1.5 text-[#38251E] transition-colors hover:text-[#9E5329]"
-              >
-                101 archive frames
-                <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 08 · Instagram & community */}
+      {/* 06 · Instagram & community */}
       <section className="border-y border-[#38251E]/12 bg-[#FFFDF8] py-20 lg:py-24">
         <div className="mx-auto max-w-[1480px] px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
-              eyebrow="08 · Community Voices"
+              eyebrow="06 · Community Voices"
               title="Heard around"
               accent="the tables"
               description={`Real comments from ${brandInfo.instagramHandle} — unedited, and kept exactly as they were written.`}

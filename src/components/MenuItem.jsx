@@ -4,32 +4,17 @@ import { ArrowUpRight } from 'lucide-react';
 import { EDITORIAL_EASE } from './ScrollReveal';
 
 export function PriceDisplay({ item, compact = false }) {
-  if (item.priceStatus === 'verified' && typeof item.priceINR === 'number') {
-    return (
-      <div className={`text-right ${compact ? '' : 'shrink-0'}`}>
-        <span className="font-serif text-xl font-medium text-[#241914] sm:text-2xl">
-          ₹{item.priceINR.toLocaleString('en-IN')}
-        </span>
-        {!compact && (
-          <span className="mt-0.5 block font-mono text-[8px] uppercase tracking-[0.16em] text-[#5E6B52]">
-            Verified · {item.priceSource || 'Bouée store'}
-          </span>
-        )}
-      </div>
-    );
-  }
-
+  const price = typeof item.priceINR === 'number' ? `₹${item.priceINR.toLocaleString('en-IN')}` : '—';
   return (
     <div className={`text-right ${compact ? '' : 'shrink-0'}`}>
-      <span
-        className={`inline-block border border-[#38251E]/15 text-[#38251E]/75 ${
-          compact
-            ? 'px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em]'
-            : 'px-2 py-1 font-mono text-[9px] uppercase tracking-[0.12em]'
-        }`}
-      >
-        In-café menu
+      <span className="font-serif text-xl font-semibold text-[#241914] sm:text-2xl">
+        {price}
       </span>
+      {!compact && item.priceSource && (
+        <span className="mt-0.5 block font-mono text-[8px] uppercase tracking-[0.16em] text-[#5E6B52]">
+          220g · {item.priceSource}
+        </span>
+      )}
     </div>
   );
 }

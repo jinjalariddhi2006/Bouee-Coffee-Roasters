@@ -1,56 +1,175 @@
-import React, { useState, useMemo } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Expand } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Expand, Pause, Play } from 'lucide-react';
 import { ImageLightbox } from './ImageLightbox';
-import { EDITORIAL_EASE } from './ScrollReveal';
 
-/**
- * Gallery filters map onto the verified manifest groups. The Instagram archive
- * files all drinks under "Coffee", so we split beverages back out here without
- * touching the source data.
- */
 const GALLERY_GROUPS = [
   { id: 'All', label: 'All Frames' },
   { id: 'Food', label: 'Food' },
-  { id: 'Coffee', label: 'Coffee' },
-  { id: 'Drinks', label: 'Drinks' },
   { id: 'Interior', label: 'Interior' },
-  { id: 'Ambience', label: 'Ambience' },
 ];
 
-function matchesGroup(item, group) {
-  if (group === 'All') return true;
-  if (group === 'Drinks') return item.category === 'beverages';
-  if (group === 'Coffee') {
-    return item.galleryGroup === 'Coffee' && item.category !== 'beverages';
-  }
-  if (group === 'Ambience') return item.galleryGroup === 'Café Experience';
-  return item.galleryGroup === group;
+// Curated subset of signature Food & Interior frames (keeps the gallery focused and fast)
+const CURATED_FOOD_IDS = [
+  'avocado-burrata-croissant',
+  'pillow-taco-overhead',
+  'caramelised-onion-pasta',
+  'truffle-pizza',
+  'soya-kheema-pav',
+  'mix-berry-smoothie-bowl',
+];
+
+const CURATED_INTERIOR_IDS = [
+  'dining-room-interior',
+  'outdoor-patio-seating',
+  'cafe-counter-bakery',
+  'barista-counter-overhead',
+  'oak-table-floral',
+  'bouee-architectural-sign',
+];
+
+function MarqueeRow({ rowItems, direction = 'rtl', paused = false, duration = 36, onOpen }) {
+  if (!rowItems || rowItems.length === 0) return null;
+
+  // Repeat items so the 50% track loop stays seamless at every viewport width
+  const trackItems = [...rowItems, ...rowItems];
+
+  return (
+    <div className="group/row relative overflow-hidden py-1">
+      {/* Edge fade masks */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#F7F1E7] to-transparent sm:w-16"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#F7F1E7] to-transparent sm:w-16"
+      />
+
+      <div
+        className={`flex w-max gap-3.5 sm:gap-5 ${
+          direction === 'rtl' ? 'bouee-stream-rtl' : 'bouee-stream-ltr'
+        } ${paused ? 'bouee-stream-paused' : ''}`}
+        style={{ animationDuration: `${duration}s` }}
+      >
+        {trackItems.map((item, idx) => (
+          <figure
+            key={`${item.id}-${idx}`}
+            className="group/card w-[210px] shrink-0 overflow-hidden border border-[#38251E]/12 bg-[#FFFDF8] p-1.5 shadow-[0_14px_32px_-24px_rgba(36,25,20,0.45)] transition-all duration-400 hover:-translate-y-1 hover:border-[#B66F51]/45 sm:w-[255px] lg:w-[290px]"
+          >
+            <button
+              type="button"
+              onClick={() => onOpen(item.id)}
+              className="relative block aspect-[4/3] w-full overflow-hidden bg-[#E9DDCC] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B66F51]"
+              aria-label={`Open ${item.title} in lightbox`}
+            >
+              <img
+                src={item.localPath}
+                alt={item.title}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-[1.06]"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#18100C]/80 via-[#18100C]/10 to-transparent opacity-0 transition-opacity duration-400 group-hover/card:opacity-100" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-1 items-end justify-between gap-2 p-3 text-[#FFFDF8] opacity-0 transition-all duration-400 group-hover/card:translate-y-0 group-hover/card:opacity-100">
+                <div className="min-w-0">
+                  <span className="font-mono text-[7.5px] uppercase tracking-[0.18em] text-[#E9DDCC]/85">
+                    {item.galleryGroup}
+                  </span>
+                  <p className="mt-0.5 truncate font-serif text-base leading-tight sm:text-lg">
+                    {item.title}
+                  </p>
+                </div>
+                <span className="grid h-7 w-7 shrink-0 place-items-center border border-[#FFFDF8]/35 bg-[#241914]/55">
+                  <Expand className="h-3 w-3" />
+                </span>
+              </div>
+            </button>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
 }
 
-export function GalleryGrid({ items, initialGroup = 'All', showFilters = true }) {
-  const [selectedGroup, setSelectedGroup] = useState(initialGroup);
+export function GalleryGrid({ items = [], initialGroup = 'All', showFilters = true }) {
+  const safeInitial = GALLERY_GROUPS.some((g) => g.id === initialGroup) ? initialGroup : 'All';
+  const [selectedGroup, setSelectedGroup] = useState(safeInitial);
+  const [paused, setPaused] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const prefersReduced = useReducedMotion();
 
-  const cleanItems = useMemo(
-    () => items.filter((item) => item.id !== 'crunchy-pomodoro' && item.localPath),
-    [items]
-  );
+  const { foodItems, interiorItems, curatedAll } = useMemo(() => {
+    const byId = new Map(items.map((it) => [it.id, it]));
+    const pick = (ids) => ids.map((id) => byId.get(id)).filter(Boolean);
+    const food = pick(CURATED_FOOD_IDS);
+    const interior = pick(CURATED_INTERIOR_IDS);
+    return {
+      foodItems: food,
+      interiorItems: interior,
+      curatedAll: [...food, ...interior],
+    };
+  }, [items]);
 
-  const filteredItems = useMemo(
-    () => cleanItems.filter((item) => matchesGroup(item, selectedGroup)),
-    [cleanItems, selectedGroup]
-  );
+  const filteredItems = useMemo(() => {
+    if (selectedGroup === 'Food') return foodItems;
+    if (selectedGroup === 'Interior') return interiorItems;
+    return curatedAll;
+  }, [selectedGroup, foodItems, interiorItems, curatedAll]);
 
-  const countFor = (group) => cleanItems.filter((item) => matchesGroup(item, group)).length;
+  const rowOne = useMemo(() => {
+    if (selectedGroup === 'All') return foodItems;
+    return filteredItems.slice(0, Math.ceil(filteredItems.length / 2));
+  }, [selectedGroup, foodItems, filteredItems]);
+
+  const rowTwo = useMemo(() => {
+    if (selectedGroup === 'All') return interiorItems;
+    return filteredItems.slice(Math.ceil(filteredItems.length / 2));
+  }, [selectedGroup, interiorItems, filteredItems]);
+
+  const countFor = (group) => {
+    if (group === 'Food') return foodItems.length;
+    if (group === 'Interior') return interiorItems.length;
+    return curatedAll.length;
+  };
+
+  const openById = (id) => {
+    const idx = filteredItems.findIndex((it) => it.id === id);
+    if (idx >= 0) setLightboxIndex(idx);
+  };
 
   return (
     <div>
+      <style>{`
+        @keyframes bouee-stream-rtl {
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @keyframes bouee-stream-ltr {
+          0% { transform: translate3d(-50%, 0, 0); }
+          100% { transform: translate3d(0, 0, 0); }
+        }
+        .bouee-stream-rtl {
+          animation-name: bouee-stream-rtl;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+          will-change: transform;
+        }
+        .bouee-stream-ltr {
+          animation-name: bouee-stream-ltr;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+          will-change: transform;
+        }
+        .group\\/row:hover .bouee-stream-rtl,
+        .group\\/row:hover .bouee-stream-ltr,
+        .bouee-stream-paused {
+          animation-play-state: paused;
+        }
+      `}</style>
+
       {showFilters && (
-        <div className="mb-10 border-y border-[#38251E]/14">
-          <div className="flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="no-scrollbar rail-fade flex gap-1 overflow-x-auto py-1" role="group" aria-label="Filter photographs">
+        <div className="mb-8 border-y border-[#38251E]/14">
+          <div className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter photographs">
               {GALLERY_GROUPS.map((group) => {
                 const active = selectedGroup === group.id;
                 return (
@@ -62,87 +181,68 @@ export function GalleryGrid({ items, initialGroup = 'All', showFilters = true })
                       setLightboxIndex(null);
                     }}
                     aria-pressed={active}
-                    className={`group relative shrink-0 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                    className={`rounded-full border px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 ${
                       active
-                        ? 'text-[#241914]'
-                        : 'text-[#38251E]/70 hover:text-[#241914]'
+                        ? 'border-[#241914] bg-[#241914] text-[#FFFDF8]'
+                        : 'border-[#38251E]/18 bg-[#FFFDF8] text-[#38251E]/75 hover:border-[#38251E]/45 hover:text-[#241914]'
                     }`}
                   >
                     <span>{group.label}</span>
-                    <span
-                      className={`ml-2 font-mono text-[9px] tracking-normal ${
-                        active ? 'text-[#9E5329]' : 'text-[#38251E]/70'
-                      }`}
-                    >
+                    <span className={`ml-2 font-mono text-[9px] ${active ? 'text-[#E9DDCC]' : 'text-[#9E5329]'}`}>
                       {String(countFor(group.id)).padStart(2, '0')}
                     </span>
-                    <span
-                      className={`absolute inset-x-3 -bottom-0.5 h-px origin-left bg-[#B66F51] transition-transform duration-500 ${
-                        active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                      }`}
-                    />
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-between gap-5 lg:justify-end">
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#38251E]/70">
-                {String(filteredItems.length).padStart(3, '0')} of{' '}
-                {String(cleanItems.length).padStart(3, '0')} frames
-              </p>
-              <span className="hidden h-3 w-px bg-[#38251E]/20 sm:block" />
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#38251E]/70">
-                Click to enlarge
-              </p>
+            <div className="flex items-center justify-between gap-4 sm:justify-end">
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#38251E]/65">
+                Hover to pause · Click to expand
+              </span>
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                aria-label={paused ? 'Play gallery motion' : 'Pause gallery motion'}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#38251E]/20 bg-[#FFFDF8] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#38251E] transition-colors hover:border-[#241914] hover:bg-[#241914] hover:text-[#FFFDF8]"
+              >
+                {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+                <span>{paused ? 'Play' : 'Pause'}</span>
+              </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Editorial masonry — varying image heights, paper frames, quiet hover */}
-      <div key={selectedGroup} className="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 lg:gap-6 lg:space-y-6">
-        {filteredItems.map((item, idx) => (
-          <motion.figure
-            key={item.id}
-            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-            whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.06 }}
-            transition={{
-              duration: 0.6,
-              delay: Math.min((idx % 9) * 0.035, 0.28),
-              ease: EDITORIAL_EASE,
-            }}
-            className="group relative mb-5 break-inside-avoid overflow-hidden border border-[#38251E]/12 bg-[#FFFDF8] p-2 shadow-[0_18px_40px_-34px_rgba(36,25,20,0.55)] transition-[box-shadow,border-color] duration-500 hover:border-[#B66F51]/35 hover:shadow-[0_26px_50px_-30px_rgba(36,25,20,0.45)] lg:mb-6"
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxIndex(idx)}
-              className="relative block w-full overflow-hidden bg-[#E9DDCC] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B66F51] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF8]"
-              aria-label={`Open ${item.title} in lightbox`}
-            >
-              <img
-                src={item.localPath}
-                alt={item.title}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.045]"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#18100C]/80 via-[#18100C]/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-1.5 items-end justify-between gap-3 p-3.5 text-[#FFFDF8] opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                <div className="min-w-0">
-                  <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-[#E9DDCC]/80">
-                    {item.galleryGroup === 'Café Experience' ? 'Ambience' : item.galleryGroup}
-                  </span>
-                  <p className="mt-0.5 truncate font-serif text-xl leading-tight">{item.title}</p>
-                </div>
-                <span className="grid h-8 w-8 shrink-0 place-items-center border border-[#FFFDF8]/35 bg-[#241914]/50">
-                  <Expand className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </button>
-          </motion.figure>
-        ))}
+      {/* Limited 2-row continuous opposite-direction streams */}
+      <div className="space-y-6">
+        <div>
+          <div className="mb-2 flex items-center justify-between px-1 font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#38251E]/60">
+            <span>{selectedGroup === 'Interior' ? 'Interior · Stream I' : 'Kitchen & Plates'}</span>
+            <span>Moving Right → Left</span>
+          </div>
+          <MarqueeRow
+            rowItems={rowOne}
+            direction="rtl"
+            paused={paused}
+            duration={34}
+            onOpen={openById}
+          />
+        </div>
+
+        <div>
+          <div className="mb-2 flex items-center justify-between px-1 font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#38251E]/60">
+            <span>{selectedGroup === 'Food' ? 'Kitchen & Plates · Stream II' : 'Rooms & Courtyard'}</span>
+            <span>Moving Left → Right</span>
+          </div>
+          <MarqueeRow
+            rowItems={rowTwo}
+            direction="ltr"
+            paused={paused}
+            duration={38}
+            onOpen={openById}
+          />
+        </div>
       </div>
 
       <ImageLightbox

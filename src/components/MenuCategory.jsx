@@ -85,7 +85,7 @@ export function MenuCategory({ category, items }) {
                 Small-batch releases · Roasted on our Probat
               </p>
               <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#5E6B52]">
-                Verified online pricing
+                All prices in INR · 220g packs
               </p>
             </div>
             <div className="grid gap-5 lg:grid-cols-2">
